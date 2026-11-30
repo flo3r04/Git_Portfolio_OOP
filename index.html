@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="송수빈 (flo3r04) — 게임 기획 · QA 포트폴리오 (HUFS 컴퓨터공학부)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FLO3R04 Portfolio" />
+  <meta property="og:title" content="송수빈 — 게임 기획 · QA Portfolio" />
+  <meta property="og:description" content="한국외국어대학교 컴퓨터공학부 송수빈(flo3r04)의 게임 기획 · QA 포트폴리오입니다." />
+  <meta property="og:url" content="https://flo3r04.github.io/Git_Portfolio/" />
+  <meta property="og:image" content="https://flo3r04.github.io/Git_Portfolio/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="송수빈 — 게임 기획 · QA Portfolio" />
+  <meta name="twitter:description" content="한국외국어대학교 컴퓨터공학부 송수빈(flo3r04)의 게임 기획 · QA 포트폴리오입니다." />
+  <meta name="twitter:image" content="https://flo3r04.github.io/Git_Portfolio/assets/og-cover.png" />
+  <title>송수빈 — 게임 기획 · QA Portfolio</title>
+
+  <!-- Typography: SUIT Variable + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css?v=20261126-12" />
+</head>
+<body id="top">
+  <!-- Subtle Architectural Marble Backdrop -->
+  <div class="marble-backdrop" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text" id="brand-name">FLO3R04</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link" data-i18n="nav.overview">Overview</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Resume</a>
+        <a href="#activities" class="nav-link" data-i18n="nav.activities">Activities</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="control-btn" id="lang-toggle" aria-label="Switch Language">
+          EN
+        </button>
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Toggle Dark Marble Mode" title="Toggle Theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button type="button" class="control-btn menu-toggle" id="menu-toggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile Navigation">
+      <a href="#overview" class="mobile-link" data-i18n="nav.overview">Overview</a>
+      <a href="#about" class="mobile-link" data-i18n="nav.about">About</a>
+      <a href="#skills" class="mobile-link" data-i18n="nav.skills">Skills</a>
+      <a href="#projects" class="mobile-link" data-i18n="nav.projects">Projects</a>
+      <a href="#experience" class="mobile-link" data-i18n="nav.experience">Resume</a>
+      <a href="#activities" class="mobile-link" data-i18n="nav.activities">Activities</a>
+      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 00. Bento Overview / Hero Section -->
+    <section class="hero section" id="overview">
+      <div class="container">
+        <div class="hero-bento">
+          <!-- Main Intro Card (Crisp White Slab) -->
+          <div class="card card-hero-main reveal">
+            <div class="hero-card-header">
+              <span class="pill pill-solid">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-eyebrow">HUFS · COMPUTER ENGINEERING</span>
+              </span>
+              <span class="mono-tag" id="hero-year">PORTFOLIO 2026</span>
+            </div>
+
+            <div class="hero-card-body">
+              <h1 class="hero-title" id="hero-title"></h1>
+              <p class="hero-subtitle" id="hero-subtitle"></p>
+            </div>
+
+            <div class="hero-links-stack" id="hero-card-footer"></div>
+          </div>
+
+          <!-- Signature Obsidian Black Monolith Card -->
+          <aside class="card card-obsidian reveal" aria-label="Profile Summary">
+            <div class="monolith-header">
+              <div class="monolith-avatar" aria-hidden="true">F04</div>
+              <span class="monolith-badge" id="monolith-status"></span>
+            </div>
+
+            <div class="monolith-identity">
+              <img
+                src="./assets/profile.jpg"
+                alt="송수빈 프로필 사진"
+                class="monolith-photo"
+                width="112"
+                height="142"
+              />
+              <div class="monolith-info">
+                <h2 class="monolith-name" id="monolith-name"></h2>
+                <p class="monolith-role" id="monolith-role"></p>
+              </div>
+            </div>
+
+            <div class="monolith-details" id="monolith-details"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. About Section (Card Grid) -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">01</span>
+          <h2 class="section-title" data-i18n="sections.about">About Me</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-bento">
+          <article class="card card-bio reveal">
+            <div class="card-label-row">
+              <span class="mono-tag">INTRODUCTION</span>
+              <span class="pill pill-outline" id="about-tag">GAME DEV</span>
+            </div>
+            <p class="lead-text" id="about-lead"></p>
+            <div class="body-paragraphs" id="about-paragraphs"></div>
+            <div class="keyword-list" id="about-keywords"></div>
+          </article>
+
+          <div class="principles-grid" id="principles-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Skills Section (Structured Category Cards) -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">02</span>
+          <h2 class="section-title" data-i18n="sections.skills">Skills &amp; Tools</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03. Projects Section (Scannable Info Cards + Filter + Detail Modal) -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">03</span>
+          <h2 class="section-title" data-i18n="sections.projects">Projects</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project Categories"></div>
+          <span class="projects-count mono-tag" id="projects-count"></span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04. Resume / Experience & Study Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">04</span>
+          <h2 class="section-title" data-i18n="sections.experience">Resume &amp; Study</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-bar" id="experience-filters" role="tablist" aria-label="Resume Categories"></div>
+          <span class="projects-count mono-tag" id="experience-count"></span>
+        </div>
+
+        <div class="experience-grid" id="experience-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05. External Activities Section (9 Activities from Notion) -->
+    <section class="section" id="activities">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">05</span>
+          <h2 class="section-title" data-i18n="sections.activities">External Activities</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-bar" id="activity-filters" role="tablist" aria-label="Activity Categories"></div>
+          <span class="projects-count mono-tag" id="activities-count"></span>
+        </div>
+
+        <div class="activities-grid" id="activities-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06. Contact Section (Full-Width Black Marble Band with Action Cards) -->
+    <section class="contact-band" id="contact">
+      <div class="container reveal">
+        <div class="contact-header">
+          <div>
+            <span class="section-index inverted">06 / CONTACT</span>
+            <h2 class="contact-title" id="contact-title"></h2>
+          </div>
+          <p class="contact-desc" id="contact-desc"></p>
+        </div>
+
+        <div class="contact-cards-grid">
+          <article class="contact-card contact-card-primary">
+            <div class="contact-info-block">
+              <span class="mono-label">DIRECT EMAIL</span>
+              <a id="contact-email-link" href="mailto:songsu1117@gmail.com" class="contact-email">songsu1117@gmail.com</a>
+              <div class="contact-card-actions">
+                <button type="button" class="btn btn-inverted-solid btn-sm" id="copy-email-btn"></button>
+                <a id="contact-mailto-btn" href="mailto:songsu1117@gmail.com" class="btn btn-inverted-outline btn-sm"></a>
+              </div>
+            </div>
+
+            <div class="contact-info-divider" aria-hidden="true"></div>
+
+            <div class="contact-info-block">
+              <span class="mono-label">PHONE</span>
+              <a id="contact-phone-link" href="tel:01082157904" class="contact-phone">010-8215-7904</a>
+              <div class="contact-card-actions">
+                <button type="button" class="btn btn-inverted-outline btn-sm" id="copy-phone-btn"></button>
+              </div>
+            </div>
+          </article>
+
+          <div class="contact-socials-grid" id="contact-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">© 2026 flo3r04. Built for GitHub Pages.</p>
+      <a href="#top" class="back-to-top" id="back-to-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (Shared for Projects & External Activities) -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel" role="document">
+      <div class="modal-top">
+        <span class="pill pill-solid" id="modal-meta"></span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-tags" id="modal-tags"></div>
+
+      <div class="modal-sections" id="modal-sections"></div>
+
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js?v=20261126-12"></script>
+  <script src="./js/main.js?v=20261126-12"></script>
+</body>
+</html>
