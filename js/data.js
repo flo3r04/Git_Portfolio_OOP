@@ -128,7 +128,7 @@ window.PORTFOLIO_DATA = {
         tag: "GAME DESIGN & QA",
         lead: "유저의 다양한 시점에서 시스템을 구조적으로 분석하고,\n기획을 바탕으로 완성도를 검증하는 게임 기획 · QA입니다.",
         paragraphs: [
-          "한국외국어대학교 컴퓨터공학부에 재학하며 테트리스 게임, 모집중 커뮤니티, 아이온2 파티 모집 웹사이트, 게임 커뮤니티 등을 직접 기획·개발해 개발자의 언어와 제작 파이프라인을 익혔습니다. 이와 함께 다양한 게임 플레이 분석과 테스트 케이스(TC) 작성을 병행하며 게임 QA로서의 실무 역량도 꾸준히 다지고 있습니다.",
+          "한국외국어대학교 컴퓨터공학부에 재학하며 테트리스 게임, 모집중 커뮤니티, 아이온2 편의 메이커, 게임 커뮤니티 등을 직접 기획·개발해 개발자의 언어와 제작 파이프라인을 익혔습니다. 이와 함께 다양한 게임 플레이 분석과 테스트 케이스(TC) 작성을 병행하며 게임 QA로서의 실무 역량도 꾸준히 다지고 있습니다.",
           "또한 전공 학회인 NC 학회의 부학회장을 맡아 학회를 운영하며 소통, 기획, 책임감 등 협업에 필요한 핵심 역량을 쌓았습니다. 교내 해커톤(HUFSummer Hackathon)에서는 직접 작성한 기획안으로 우수상을 수상했고, 최근에는 네이버 클라우드 바이브 코딩 공모전에서 직접 팀원을 모집해 팀을 이끌며 프로젝트 전반을 조율하는 리딩 경험까지 넓혔습니다.",
         ],
         keywords: [
@@ -144,7 +144,7 @@ window.PORTFOLIO_DATA = {
             index: "01",
             badge: "GAME DESIGN & PIPELINE",
             title: "개발 파이프라인을 이해하는 기획력",
-            desc: "테트리스, 아이온2 파티 모집 웹 등 다양한 서비스를 직접 기획·개발하며\n개발팀과 같은 언어로 소통하는 실현 가능한 기획 역량을 길렀습니다.",
+            desc: "테트리스, 아이온2 편의 메이커 등 다양한 서비스를 직접 기획·개발하며\n개발팀과 같은 언어로 소통하는 실현 가능한 기획 역량을 길렀습니다.",
           },
           {
             index: "02",
@@ -290,7 +290,7 @@ window.PORTFOLIO_DATA = {
           ],
           githubUrl: "https://github.com/flo3r04/partymaker",
           slidesUrl: "",
-          demoUrl: "https://conveniencemaker.vercel.app/",
+          demoUrl: "https://conveniencemaker.vercel.app",
         },
         {
           id: "git-portfolio",
@@ -614,7 +614,7 @@ window.PORTFOLIO_DATA = {
         tag: "GAME DESIGN & QA",
         lead: "Analyzing systems from diverse player perspectives,\nverifying quality through Game Design & QA.",
         paragraphs: [
-          "While majoring in Computer Engineering at HUFS, I planned and built projects including a Tetris game, MOJIBJUNG community, Aion 2 party-finder web service, and game communities—learning developers' language and production pipelines. Alongside development, I continuously strengthen my Game QA skills through playtesting analysis and Test Case (TC) authoring.",
+          "While majoring in Computer Engineering at HUFS, I planned and built projects including a Tetris game, MOJIBJUNG community, Aion 2 Convenience Maker, and game communities—learning developers' language and production pipelines. Alongside development, I continuously strengthen my Game QA skills through playtesting analysis and Test Case (TC) authoring.",
           "As Vice President of the departmental NC Academic Society, I built strong communication, planning, and ownership skills while leading student operations. My proposal earned the Excellence Award at the campus HUFSummer Hackathon, and recently I recruited and led a team for the Naver Cloud Vibe Coding Competition to broaden my project leadership experience.",
         ],
         keywords: [
@@ -774,7 +774,7 @@ window.PORTFOLIO_DATA = {
           ],
           githubUrl: "https://github.com/flo3r04/partymaker",
           slidesUrl: "",
-          demoUrl: "https://conveniencemaker.vercel.app/",
+          demoUrl: "https://conveniencemaker.vercel.app",
         },
         {
           id: "git-portfolio",
