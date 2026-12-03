@@ -8,14 +8,14 @@
   <meta property="og:site_name" content="FLO3R04 Portfolio" />
   <meta property="og:title" content="송수빈 — 게임 기획 · QA Portfolio" />
   <meta property="og:description" content="한국외국어대학교 컴퓨터공학부 송수빈(flo3r04)의 게임 기획 · QA 포트폴리오입니다." />
-  <meta property="og:url" content="https://flo3r04.github.io/Git_Portfolio/" />
-  <meta property="og:image" content="https://flo3r04.github.io/Git_Portfolio/assets/og-cover.png" />
+  <meta property="og:url" content="https://flo3r04.github.io/Git_Portfolio_OOP/" />
+  <meta property="og:image" content="https://flo3r04.github.io/Git_Portfolio_OOP/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="송수빈 — 게임 기획 · QA Portfolio" />
   <meta name="twitter:description" content="한국외국어대학교 컴퓨터공학부 송수빈(flo3r04)의 게임 기획 · QA 포트폴리오입니다." />
-  <meta name="twitter:image" content="https://flo3r04.github.io/Git_Portfolio/assets/og-cover.png" />
+  <meta name="twitter:image" content="https://flo3r04.github.io/Git_Portfolio_OOP/assets/og-cover.png" />
   <title>송수빈 — 게임 기획 · QA Portfolio</title>
 
   <!-- Typography: SUIT Variable + JetBrains Mono -->
@@ -30,7 +30,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/style.css?v=20261202-2" />
+  <link rel="stylesheet" href="./css/style.css?v=20261203-oop" />
 </head>
 <body id="top">
   <!-- Subtle Architectural Marble Backdrop -->
@@ -192,7 +192,12 @@
 
         <div class="projects-toolbar reveal">
           <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project Categories"></div>
-          <span class="projects-count mono-tag" id="projects-count"></span>
+          <div class="catalog-controls">
+            <input type="search" id="project-search" class="catalog-search" aria-label="Search Projects" />
+            <select id="project-sort" class="catalog-sort" aria-label="Sort Projects"></select>
+            <button type="button" id="project-reset" class="catalog-reset-btn" hidden></button>
+            <span class="projects-count mono-tag" id="projects-count"></span>
+          </div>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
@@ -210,7 +215,12 @@
 
         <div class="projects-toolbar reveal">
           <div class="filter-bar" id="experience-filters" role="tablist" aria-label="Resume Categories"></div>
-          <span class="projects-count mono-tag" id="experience-count"></span>
+          <div class="catalog-controls">
+            <input type="search" id="experience-search" class="catalog-search" aria-label="Search Resume" />
+            <select id="experience-sort" class="catalog-sort" aria-label="Sort Resume"></select>
+            <button type="button" id="experience-reset" class="catalog-reset-btn" hidden></button>
+            <span class="projects-count mono-tag" id="experience-count"></span>
+          </div>
         </div>
 
         <div class="experience-grid" id="experience-grid"></div>
@@ -228,7 +238,12 @@
 
         <div class="projects-toolbar reveal">
           <div class="filter-bar" id="activity-filters" role="tablist" aria-label="Activity Categories"></div>
-          <span class="projects-count mono-tag" id="activities-count"></span>
+          <div class="catalog-controls">
+            <input type="search" id="activity-search" class="catalog-search" aria-label="Search Activities" />
+            <select id="activity-sort" class="catalog-sort" aria-label="Sort Activities"></select>
+            <button type="button" id="activity-reset" class="catalog-reset-btn" hidden></button>
+            <span class="projects-count mono-tag" id="activities-count"></span>
+          </div>
         </div>
 
         <div class="activities-grid" id="activities-grid"></div>
@@ -277,8 +292,11 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy" id="footer-copy">© 2026 flo3r04. Built for GitHub Pages.</p>
-      <a href="#top" class="back-to-top" id="back-to-top">Back to Top ↑</a>
+      <p class="footer-copy" id="footer-copy">© 2026 송수빈 (flo3r04). Game Design &amp; QA Portfolio.</p>
+      <div class="footer-actions">
+        <a href="./tests/test-runner.html" class="back-to-top" id="oop-test-link">OOP 검증 테스트 ↗</a>
+        <a href="#top" class="back-to-top" id="back-to-top">Back to Top ↑</a>
+      </div>
     </div>
   </footer>
 
@@ -303,7 +321,17 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/data.js?v=20261202-2"></script>
-  <script src="./js/main.js?v=20261202-2"></script>
+  <!-- Data & Object-Oriented Portfolio Modules -->
+  <script src="./js/data.js?v=20261203-oop"></script>
+  <script src="./js/models/PortfolioItem.js?v=20261203-oop"></script>
+  <script src="./js/models/ProjectItem.js?v=20261203-oop"></script>
+  <script src="./js/models/ActivityItem.js?v=20261203-oop"></script>
+  <script src="./js/models/ExperienceItem.js?v=20261203-oop"></script>
+  <script src="./js/models/SkillItem.js?v=20261203-oop"></script>
+  <script src="./js/state/FilterableCatalog.js?v=20261203-oop"></script>
+  <script src="./js/state/AppPreferences.js?v=20261203-oop"></script>
+  <script src="./js/views/DetailModalController.js?v=20261203-oop"></script>
+  <script src="./js/views/PortfolioRenderer.js?v=20261203-oop"></script>
+  <script src="./js/PortfolioApp.js?v=20261203-oop"></script>
 </body>
 </html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP 설계 검증 테스트 — 송수빈 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --card: #ffffff;
+      --muted-bg: #ebe9e2;
+      --ink: #181a1f;
+      --ink-sub: #4f545f;
+      --border: #dcd8ce;
+      --pass-bg: #e7f6ec;
+      --pass-ink: #146c35;
+      --fail-bg: #fdeaea;
+      --fail-ink: #a61c1c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SUIT Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 36px 20px 64px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--ink-sub);
+      font-size: 0.92rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--ink-sub);
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .stat-card.is-pass {
+      background: var(--pass-bg);
+      border-color: #b7e3c5;
+      color: var(--pass-ink);
+    }
+
+    .stat-card.is-fail {
+      background: var(--fail-bg);
+      border-color: #f3bcbc;
+      color: var(--fail-ink);
+    }
+
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--muted-bg);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-sub);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .group-pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--muted-bg);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .badge-pass {
+      background: var(--pass-bg);
+      color: var(--pass-ink);
+    }
+
+    .badge-fail {
+      background: var(--fail-bg);
+      color: var(--fail-ink);
+    }
+
+    .test-name {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 820px) {
+      .summary-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .table-card {
+        overflow-x: auto;
+      }
+      table {
+        min-width: 720px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">OOP VERIFICATION SUITE · 202303677 송수빈</div>
+        <h1>객체지향 포트폴리오 자동 검증 결과</h1>
+        <p class="subtitle">
+          정상 동작 · 경계/예외 차단 · 상태 유지/독립성 · 확장성(OCP) 및 실제 데이터 정합성을 브라우저에서 즉시 실행하여 검증합니다.
+        </p>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-outline btn" id="rerun-btn">다시 실행</button>
+        <a href="../index.html" class="btn">← 포트폴리오로 돌아가기</a>
+      </div>
+    </header>
+
+    <section class="summary-bar" aria-label="테스트 요약">
+      <div class="stat-card" id="stat-status">
+        <div class="stat-label">RESULT</div>
+        <div class="stat-value" id="stat-verdict">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TOTAL CASES</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">PASSED</div>
+        <div class="stat-value" id="stat-passed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">FAILED</div>
+        <div class="stat-value" id="stat-failed">0</div>
+      </div>
+    </section>
+
+    <section class="table-card" aria-label="상세 검증 사례">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>분류</th>
+            <th>검증 항목</th>
+            <th>입력 / 요청 조건</th>
+            <th>예상 결과</th>
+            <th>실제 실행 결과</th>
+            <th>판정</th>
+          </tr>
+        </thead>
+        <tbody id="test-results-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- 도메인 모델, 상태 관리, 실제 데이터 로드 -->
+  <script src="../js/data.js"></script>
+  <script src="../js/models/PortfolioItem.js"></script>
+  <script src="../js/models/ProjectItem.js"></script>
+  <script src="../js/models/ActivityItem.js"></script>
+  <script src="../js/models/ExperienceItem.js"></script>
+  <script src="../js/models/SkillItem.js"></script>
+  <script src="../js/state/FilterableCatalog.js"></script>
+  <script src="../js/state/AppPreferences.js"></script>
+  <script src="./oop-tests.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderResults() {
+        const results = window.PortfolioOOP.runAllOOPTests();
+        const passedCount = results.filter((r) => r.passed).length;
+        const failedCount = results.length - passedCount;
+
+        const statusCard = document.getElementById("stat-status");
+        statusCard.classList.remove("is-pass", "is-fail");
+        statusCard.classList.add(failedCount === 0 ? "is-pass" : "is-fail");
+
+        document.getElementById("stat-verdict").textContent =
+          failedCount === 0 ? "ALL PASS" : "FAILED";
+        document.getElementById("stat-total").textContent = String(results.length);
+        document.getElementById("stat-passed").textContent = String(passedCount);
+        document.getElementById("stat-failed").textContent = String(failedCount);
+
+        const tbody = document.getElementById("test-results-body");
+        tbody.innerHTML = results
+          .map(
+            (r) => `
+          <tr>
+            <td class="mono">${String(r.index).padStart(2, "0")}</td>
+            <td><span class="group-pill">${escapeHtml(r.group)}</span></td>
+            <td><div class="test-name">${escapeHtml(r.name)}</div></td>
+            <td>${escapeHtml(r.input)}</td>
+            <td>${escapeHtml(r.expected)}</td>
+            <td>${escapeHtml(r.actual)}</td>
+            <td>
+              <span class="badge ${r.passed ? "badge-pass" : "badge-fail"}">
+                ${r.passed ? "PASS" : "FAIL"}
+              </span>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      document.getElementById("rerun-btn").addEventListener("click", renderResults);
+      renderResults();
+    })();
+  </script>
+</body>
+</html>
