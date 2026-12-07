@@ -118,16 +118,16 @@ flowchart LR
 - **이점**: 새 종류의 카드를 추가할 때 모달 컨트롤러 코드를 건드리지 않아도 됨. 실제로 1차에는 상세 보기가 없던 이력 카드도 `ExperienceItem`에 `toModalView()`만 작성하니 기존 모달과 바로 연결됨.
 - **비용과 한계**: 모델 클래스(`ProjectItem`, `ActivityItem`, `ExperienceItem`)가 모달에 표시할 형태(`meta`, `sections`, `actions`)와 다국어 라벨(`labels`)을 어느 정도 알고 있어야 함. 지금 규모에서는 단순하고 이해하기 쉽지만, 나중에 모달 레이아웃이 달라지거나 항목 종류가 훨씬 많아지면 모델과 모달 사이에 변환 전용 클래스를 한 번 더 넣는 것이 낫다고 판답합니다.
 
-### 결정 2. 전역 `state` 객체 대신 섹션별 `FilterableCatalog` 인스턴스 3개를 둔 이유
+### 결정 2. 전역 `state` 객체 대신 섹션별 `FilterableCatalog` 인스턴스 3개를 구성한 이유
 - **비교한 대안**: 1차 코드처럼 하나의 전역 `state = { projectFilter, expFilter, actFilter, ... }` 객체와 섹션별 필터 함수를 계속 늘려 나가는 방식.
-- **이점**: Projects, Resume, Activities 세 섹션이 같은 클래스(`FilterableCatalog`)를 재사용하므로 검색·정렬·초기화 로직을 한 번만 작성하고 버그도 한 곳에서 고칠 수 있습니다. 무엇보다 섹션마다 인스턴스가 분리되어 있어, 프로젝트를 검색해도 대외활동이나 이력 목록에 전혀 영향을 주지 않습니다. DOM 없이 `FilterableCatalog`만 따로 생성해 테스트하기도 쉬워졌습니다.
-- **비용과 한계**: 한/영 언어 전환 시 `js/data.js`의 다른 언어 데이터로 카탈로그를 다시 만들어야 하므로, 사용자가 보고 있던 필터·검색 조건이 날아가지 않도록 `getFilterState()`와 `restoreFilterState()`로 조건을 옮겨 담는 코드가 추가로 필요했습니다.
+- **이점**: Projects, Resume, Activities 세 섹션이 같은 클래스(`FilterableCatalog`)를 재사용하므로 검색·정렬·초기화 로직을 한 번만 작성하고 버그도 한 곳에서 고칠 수 있다. 무엇보다 섹션마다 인스턴스가 분리되어 있어, 프로젝트를 검색해도 대외활동이나 이력 목록에 전혀 영향을 주지 않습니다. DOM 없이 `FilterableCatalog`만 따로 생성해 테스트하기 쉽다.
+- **비용과 한계**: 한/영 언어 전환 시 `js/data.js`의 다른 언어 데이터로 카탈로그를 다시 만들어야 하기 때문에, 사용자가 보고 있던 필터·검색 조건이 날아가지 않도록 `getFilterState()`와 `restoreFilterState()`로 조건을 옮겨 담는 코드가 추가로 필요했습니다.
 
 ---
 
 ## 6. 실제로 어떤 동작을 확인했는가?
 
-브라우저에서 바로 실행할 수 있는 테스트 코드([`tests/oop-tests.js`](./tests/oop-tests.js))와 결과 확인 페이지([`tests/test-runner.html`](./tests/test-runner.html))를 작성해 **15개 사례 전수 통과(15 / 15 PASS)**를 확인했고, 실제 `index.html`에서도 프로젝트 5건·이력 6건·대외활동 9건·스킬 11건이 오류 없이 표시되는 것을 Edge 브라우저로 확인했습니다.
+브라우저에서 바로 실행할 수 있는 테스트 코드([`tests/oop-tests.js`](./tests/oop-tests.js))와 결과 확인 페이지([`tests/test-runner.html`](./tests/test-runner.html))를 작성해 **15개 사례 전수 통과(15 / 15 PASS)**를 확인했고, 실제 `index.html`에서도 프로젝트 5건·이력 6건·대외활동 9건·스킬 11건이 오류 없이 표시되는 것을 크롬으로 확인했습니다.
 
 | 구분 | 확인 사례 | 입력 / 요청 조건 | 예상 결과 | 실제 확인 결과 | 판정 |
 | --- | --- | --- | --- | --- | --- |
@@ -154,7 +154,21 @@ flowchart LR
 
 ---
 
-## 7. 참고 자료 및 출처
+## 7. 기존 구현 기능과 리팩터링 연결 정리
+
+과제에서 제시된 개선 예시 항목들은 상당 부분 1차 포트폴리오 제작 단계에서 이미 구현해 둔 상태였기 때문에, 이번 과제에서는 새 화면을 처음부터 만들기보다 **기존에 구현해 둔 기능들을 객체지향 구조로 정리하고 부족했던 탐색·검증 기능을 확장하는 방향**으로 리팩터링을 진행했습니다. 각 항목별로 1차에서 구현한 내용과 이번 2차에서 개선한 점은 다음과 같습니다.
+
+| 개선 영역 | 1차 포트폴리오에서 이미 구현한 내용 (`32c0593`) | 2차 OOP 리팩터링에서 개선·확장한 내용 (`main`) |
+| --- | --- | --- |
+| **프로젝트·활동·수상 이력 콘텐츠 관리** | `js/data.js`에 프로젝트·이력(학력/수상)·대외활동·스킬 데이터를 한곳에 모아 관리 | `PortfolioItem` 하위 클래스(`ProjectItem`, `ActivityItem`, `ExperienceItem`)와 `SkillItem`으로 객체화해 필수 값·기간·URL·점수(0~10) 규칙 검증 추가 |
+| **여러 섹션·카드의 공통 표시 방식** | Projects·Resume·Activities가 공통 카드 레이아웃, 필터 바, 상세 모달 UI 구조를 공유 | 프로젝트/대외활동으로 나뉘어 있던 모달 함수를 `toModalView()` 다형성 규약으로 통합하고, 이력(Resume) 카드에도 모달 표시 확장 |
+| **검색·카테고리 필터·정렬** | 세 섹션별 카테고리 탭 필터와 필터별 항목 수 표시 구현 | 섹션별 독립 `FilterableCatalog` 3개로 재구성하면서 실시간 키워드 검색, 정렬(기본/최신/이름순), 조건 초기화(`reset`), 0건 안내 카드 추가 |
+| **테마 및 표시 언어 선택** | 한/영(KR ↔ EN) 다국어 전환, 라이트/다크 마블 테마 전환, `localStorage` 저장 구현 | `AppPreferences` 객체로 허용 값(`ko`/`en`, `light`/`dark`) 외 요청 차단 및 직전 상태 유지, 언어 전환 시 열려 있는 모달·필터 상태 보존 |
+| **데이터 기반 페이지 생성 과정** | `index.html`의 뼈대에 `js/data.js`를 읽어 전체 섹션 DOM을 동적으로 생성 | 데이터 검증(Model)·상태 관리(State)·DOM 출력(`PortfolioRenderer`)·이벤트 연결(`PortfolioApp`)을 분리하고, 일부 데이터 오류가 있어도 나머지 유효 항목이 안전하게 표시되도록 보완 |
+
+---
+
+## 8. 참고 자료 및 출처
 
 - **1차 포트폴리오 원본 코드**: 본 저장소 기준 커밋 [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) (직접 작성)
 - **웹 폰트**: [SUIT Variable](https://github.com/sun-typeface/SUIT) (SIL OFL), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (SIL OFL)
