@@ -102,21 +102,21 @@ flowchart LR
 
 ## 4. 어떤 객체지향 개념을 어디에 적용했는가?
 
-단순히 클래스를 많이 나누기보다, 앞서 겪은 문제를 해결하는 데 꼭 필요한 개념만 골라 적용했습니다.
+단순히 클래스를 많이 나누기보다, 앞서 겪은 문제를 해결하는 데 필요한 개념만 적용했습니다.
 
-- **캡슐화와 비공개 필드(`#`)**: `PortfolioItem`, `SkillItem`, `FilterableCatalog`, `AppPreferences`의 핵심 필드를 모두 `#`으로 감추고 메서드를 통해서만 값을 읽거나 바꾸게 했습니다. 덕분에 외부에서 `catalog.category = "이상한값"`처럼 상태를 직접 망가뜨릴 수 없고, 항상 검증 로직을 거쳐 규칙이 지켜집니다.
-- **상속 (`extends`)**: 프로젝트, 이력, 대외활동은 세부 항목은 달라도 `id`, 제목, 카테고리, 기간, 검색 매칭, 날짜 파싱이라는 공통점이 분명합니다. 공통 부분은 `PortfolioItem`에 두고 `ProjectItem`, `ActivityItem`, `ExperienceItem`이 상속받아 각자 다른 검색 대상(`getSearchableText`)과 규칙만 덧붙였습니다.
-- **다형성 (`toModalView` 오버라이드)**: `DetailModalController`는 넘겨받은 객체가 프로젝트인지 이력인지 대외활동인지 검사하지 않고 공통 메서드인 `toModalView(labels)`만 호출합니다. 실제 모달 구성은 각 하위 클래스가 자기 형식에 맞게 반환합니다.
-- **객체 조합(Composition)과 복사본 반환**: `PortfolioApp`이 목록 관리(`FilterableCatalog`), 환경 설정(`AppPreferences`), 모달(`DetailModalController`), 렌더링(`PortfolioRenderer`) 객체를 부품처럼 조합해 사용합니다. 또한 `FilterableCatalog`는 `getAllItems()`와 `getFilteredItems()`에서 항상 새 배열(`[...this.#items]`)을 돌려주어, 필터링이나 정렬을 해도 원본 목록 순서와 개수가 바뀌지 않습니다.
+- **캡슐화와 비공개 필드**: `PortfolioItem`, `SkillItem`, `FilterableCatalog`, `AppPreferences`의 핵심 필드를 모두 `#`으로 감추고 메서드를 통해서만 값을 읽거나 바꾸도록 진행. 외부에서 `catalog.category = "이상한값"`처럼 상태를 변경할 수 없고, 검증 로직을 거쳐 규칙이 지켜짐.
+- **상속**: 프로젝트, 이력, 대외활동은 세부 항목은 달라도 `id`, 제목, 카테고리, 기간, 검색 매칭, 날짜 파싱이라는 공통점이 존재. 공통 부분은 `PortfolioItem`에 두고 `ProjectItem`, `ActivityItem`, `ExperienceItem`이 상속받아 각자 다른 검색 대상(`getSearchableText`)과 규칙만 추가.
+- **다형성**: `DetailModalController`는 넘겨받은 객체가 프로젝트인지 이력인지 대외활동인지 검사하지 않고 공통 메서드인 `toModalView(labels)`만 호출. 실제 모달 구성은 각 하위 클래스가 자기 형식에 맞게 반환.
+- **객체 조합과 복사본 반환**: `PortfolioApp`이 목록 관리(`FilterableCatalog`), 환경 설정(`AppPreferences`), 모달(`DetailModalController`), 렌더링(`PortfolioRenderer`) 객체를 조합해 사용. 또한 `FilterableCatalog`는 `getAllItems()`와 `getFilteredItems()`에서 항상 새 배열(`[...this.#items]`)을 돌려줘, 필터링이나 정렬을 해도 원본 목록 순서와 개수가 바뀌지 않음.
 
 ---
 
 ## 5. 다른 방법과 비교한 이점·비용·한계 (핵심 설계 결정 2가지)
 
-### 결정 1. 모달에서 `if/else` 타입 분기 대신 다형성 `toModalView()`를 선택한 이유
+### 결정 1. 모달에서 `if/else` 타입 대신 다형성 `toModalView()`를 선택한 이유
 - **비교한 대안**: `DetailModalController.open(item)` 안에서 `if (item.type === "project") ... else if (item.type === "activity") ...`처럼 타입별로 직접 HTML을 조립하는 방식.
-- **이점**: 새 종류의 카드를 추가할 때 모달 컨트롤러 코드를 전혀 건드리지 않아도 됩니다. 실제로 1차에는 상세 보기가 없던 이력(Resume) 카드도 `ExperienceItem`에 `toModalView()`만 작성하니 기존 모달과 바로 연결되었습니다.
-- **비용과 한계**: 모델 클래스(`ProjectItem`, `ActivityItem`, `ExperienceItem`)가 모달에 표시할 형태(`meta`, `sections`, `actions`)와 다국어 라벨(`labels`)을 어느 정도 알고 있어야 합니다. 지금 규모(3종류)에서는 단순하고 이해하기 쉽지만, 나중에 모달 레이아웃이 크게 달라지거나 항목 종류가 훨씬 많아지면 모델과 모달 사이에 변환 전용 클래스를 한 번 더 두는 편이 낫습니다.
+- **이점**: 새 종류의 카드를 추가할 때 모달 컨트롤러 코드를 건드리지 않아도 됨. 실제로 1차에는 상세 보기가 없던 이력 카드도 `ExperienceItem`에 `toModalView()`만 작성하니 기존 모달과 바로 연결됨.
+- **비용과 한계**: 모델 클래스(`ProjectItem`, `ActivityItem`, `ExperienceItem`)가 모달에 표시할 형태(`meta`, `sections`, `actions`)와 다국어 라벨(`labels`)을 어느 정도 알고 있어야 함. 지금 규모에서는 단순하고 이해하기 쉽지만, 나중에 모달 레이아웃이 달라지거나 항목 종류가 훨씬 많아지면 모델과 모달 사이에 변환 전용 클래스를 한 번 더 넣는 것이 낫다고 판답합니다.
 
 ### 결정 2. 전역 `state` 객체 대신 섹션별 `FilterableCatalog` 인스턴스 3개를 둔 이유
 - **비교한 대안**: 1차 코드처럼 하나의 전역 `state = { projectFilter, expFilter, actFilter, ... }` 객체와 섹션별 필터 함수를 계속 늘려 나가는 방식.
@@ -158,14 +158,19 @@ flowchart LR
 
 - **1차 포트폴리오 원본 코드**: 본 저장소 기준 커밋 [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) (직접 작성)
 - **웹 폰트**: [SUIT Variable](https://github.com/sun-typeface/SUIT) (SIL OFL), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (SIL OFL)
-- **JavaScript 문법 및 객체지향 기초**:
+- **JavaScript 문법 및 웹 API 참고**:
+  - [모던 JavaScript 튜토리얼 — 클래스(Classes)](https://ko.javascript.info/classes): JavaScript 클래스 문법, 상속, 비공개 프로퍼티(`#`), 정적 메서드 한국어 정리
   - [MDN Web Docs — Object-oriented programming](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming): JavaScript에서의 클래스, 캡슐화, 상속, 다형성 기본 개념
-  - [MDN Web Docs — Classes](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Classes), [Private properties (`#`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties), [IntersectionObserver](https://developer.mozilla.org/ko/docs/Web/API/Intersection_Observer_API)
-- **객체지향 코드 리팩터링 참고 문헌**:
+  - [MDN Web Docs — Classes](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Classes), [Private properties (`#`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties), [`Window.localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), [`IntersectionObserver`](https://developer.mozilla.org/ko/docs/Web/API/Intersection_Observer_API)
+- **객체지향 설계 및 리팩터링 참고 문헌**:
+  - 조영호, 《오브젝트: 코드로 이해하는 객체지향 설계》 (위키북스, 2019): 객체의 상태보다 역할·책임·협력을 먼저 정하는 설계 관점 참고
   - [Martin Fowler — *Refactoring: Improving the Design of Existing Code (2nd Edition)*](https://martinfowler.com/books/refactoring.html): JavaScript 예제를 기반으로 기존 동작을 유지하며 객체지향 구조로 개선하는 기법과 테스트의 중요성 정리
   - [Refactoring.Guru — 조건문을 다형성으로 바꾸기 (Replace Conditional with Polymorphism)](https://refactoring.guru/ko/replace-conditional-with-polymorphism): 타입별 분기문 대신 하위 클래스의 `toModalView()` 메서드로 통합할 때 참고
   - [Refactoring.Guru — 컬렉션 캡슐화하기 (Encapsulate Collection)](https://refactoring.guru/ko/encapsulate-collection): `FilterableCatalog`에서 내부 목록(`#items`)을 숨기고 복사본 반환·전용 등록 메서드(`add`)로 보호하는 구조 참고
   - [Refactoring.Guru — 클래스 추출하기 (Extract Class)](https://refactoring.guru/ko/extract-class): 단일 `js/main.js`에 몰려 있던 역할을 모델·상태·모달·렌더러 클래스로 분리할 때 참고
+- **웹 접근성 및 보안 구현 참고**:
+  - [W3C WAI-ARIA APG — Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/): `DetailModalController`의 `role="dialog"`, `aria-modal`, `Escape` 닫기 및 키보드 포커스 처리 참고
+  - [OWASP — Cross-Site Scripting (XSS) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): `PortfolioRenderer.escapeHtml()` HTML 이스케이프 및 `ProjectItem`의 `javascript:` URL 스킴 차단 구현 참고
 - **README 구조 및 작성 가이드**:
   - [GitHub Docs — README 정보 (About READMEs)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes): README의 목적, 기본 구성 항목, 저장소 표시 방식
   - [GitHub Docs — 기본 쓰기 및 서식 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax): 제목, 표, 코드 블록, 목록, 링크 등 GitHub Markdown 상세 기능
