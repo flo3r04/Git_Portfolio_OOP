@@ -1,255 +1,161 @@
-# 객체지향 포트폴리오 개선 프로젝트 (Git_Portfolio_OOP)
+# 개인 포트폴리오 객체지향 개선 과제 (Git_Portfolio_OOP)
 
-- **작성자**: 송수빈 (`flo3r04`) · 한국외국어대학교 컴퓨터공학부 (202303677)
+- **작성자**: 한국외국어대학교 컴퓨터공학부 202303677 송수빈 (`flo3r04`)
 - **과목**: 객체지향프로그래밍 (이준현 교수님)
 - **개선 방식**: 페이지 동작 개선 방식 (JavaScript 객체지향 설계 · GitHub Pages 게시)
-- **디자인 테마**: White Carrara (Light) & Pastel Charcoal Marble (Dark)
 
 ---
 
 ## 1. 실행 방법 및 개선 전·후 비교
 
 ### 실행 방법
-1. **GitHub Pages 웹 실행**: [https://flo3r04.github.io/Git_Portfolio_OOP/](https://flo3r04.github.io/Git_Portfolio_OOP/)
-2. **자동 검증 테스트 실행 (브라우저)**: [https://flo3r04.github.io/Git_Portfolio_OOP/tests/test-runner.html](https://flo3r04.github.io/Git_Portfolio_OOP/tests/test-runner.html) (포트폴리오 하단 푸터의 `OOP 검증 테스트 ↗` 링크에서도 바로 이동 가능)
-3. **로컬 실행**: 저장소를 내려받은 뒤 `index.html` 또는 `tests/test-runner.html`을 브라우저로 직접 열면 별도 빌드·서버 없이 실행됩니다(`file://` 환경 CORS 오류 방지를 위해 클래식 스크립트 네임스페이스 `window.PortfolioOOP` 구성).
+- **GitHub Pages 접속**: https://flo3r04.github.io/Git_Portfolio_OOP/
+- **브라우저 자동 검증 페이지**: https://flo3r04.github.io/Git_Portfolio_OOP/tests/test-runner.html (메인 페이지 맨 아래 푸터의 `OOP 검증 테스트 ↗`에서도 이동 가능)
 
-### 개선 전·후 비교
-- **개선 전 원본 기준 커밋 (1차 포트폴리오)**: [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) — 단일 절차지향 파일 `js/main.js` (약 550줄)
-- **개선 전·후 전체 Diff 비교**: [Compare `32c0593...main`](https://github.com/flo3r04/Git_Portfolio_OOP/compare/32c0593...main)
+### 개선 전·후 비교 자료
+- **개선 전 1차 원본 커밋**: [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593)
+- **개선 전·후 전체 코드 비교**: [Compare `32c0593...main`](https://github.com/flo3r04/Git_Portfolio_OOP/compare/32c0593...main)
 
-| 구분 | 개선 전 (`32c0593`, `js/main.js`) | 개선 후 (`main`, OOP 모듈 10개 + 자동 검증) |
+| 비교 항목 | 개선 전 (`32c0593`, `js/main.js`) | 개선 후 (`main`, OOP 모듈 분리) |
 | --- | --- | --- |
-| 코드 구조 | 단일 IIFE 안에 상태·필터·모달·DOM 렌더링 혼재 | `models/`(5파일·6클래스) · `state/`(2) · `views/`(2) · `PortfolioApp`(1) 역할 분리 |
-| 데이터 검증 | 원시 객체(`PORTFOLIO_DATA`)를 검증 없이 바로 렌더링 | 생성자에서 필수 값, 기간(`시작 ≤ 종료`), URL 스킴, 숙련도(`0~10` 정수) 강제 |
-| 상태 관리 | 전역 `state` 객체 1개에 모든 섹션 필터·언어·테마 혼재 | 섹션별 독립 `FilterableCatalog` 인스턴스 3개 + `AppPreferences` 객체 |
-| 모달 처리 | `openProjectModal()` / `openActivityModal()` 중복 구현 | `toModalView()` 다형성 규약으로 `DetailModalController` 단일화 (이력 카드 모달 확장 포함) |
-| 탐색 기능 | 카테고리 탭 필터만 제공 | 섹션별 키워드 검색 · 정렬(기본순/최신순/이름순) · 조건 초기화(`reset`) · 0건 안내 UI 추가 |
-| 검증 체계 | 수동 브라우저 확인만 가능 | DOM 독립 자동 테스트 스위트(`tests/oop-tests.js`, 15건 전수 검증) 추가 |
-
----
-
-## 2. 리팩터링된 프로젝트 구조
+| 파일 구성 | 550줄짜리 `js/main.js` 하나에 모든 기능 혼합 | `js/models/`(5), `js/state/`(2), `js/views/`(2), `js/PortfolioApp.js`로 역할 분리 |
+| 데이터 검사 | `js/data.js` 값을 검사 없이 그대로 화면에 출력 | 객체 생성 시 빈 제목, 기간 역전, 잘못된 URL, 스킬 점수(0~10) 오류 차단 |
+| 필터·탐색 상태 | 전역 `state` 객체 하나에 모든 섹션 상태가 섞여 있음 | 섹션마다 별도 `FilterableCatalog` 객체 3개 + 설정용 `AppPreferences` 분리 |
+| 상세 모달 | `openProjectModal` / `openActivityModal` 중복 작성 | `toModalView()` 공통 메서드로 `DetailModalController` 하나에 통합 |
+| 사용자 기능 | 카테고리 탭 필터만 지원 | 섹션별 검색 · 정렬(기본/최신/이름순) · 초기화 버튼 · 이력(Resume) 상세 모달 추가 |
 
 ```text
 Git_Portfolio_OOP/
-├── index.html                        # 포트폴리오 메인 페이지 (검색·정렬·초기화 UI 및 OOP 스크립트 로드)
-├── css/
-│   └── style.css                     # 라이트/다크 마블 테마, 탐색 컨트롤, 빈 상태 카드, 모바일 반응형 스타일
-├── assets/                           # 프로필 이미지, 마블 텍스처, OG 커버
+├── index.html                        # 포트폴리오 메인 화면 (검색·정렬·초기화 UI 포함)
+├── css/style.css                     # 라이트/다크 마블 테마 및 반응형 스타일
 ├── js/
-│   ├── data.js                       # 한/영 포트폴리오 원시 데이터 (프로젝트·이력·대외활동·스킬·UI 문구)
-│   ├── models/                       # 도메인 모델 계층 (상태 + 동작 + 불변식 검증)
-│   │   ├── PortfolioItem.js          # 공통 기반 클래스 (필수 값·기간 검증, 검색·정렬·toModalView 규약)
-│   │   ├── ProjectItem.js            # 프로젝트 모델 (필수 역할·허용 URL 스킴 검증, 프로젝트 모달 변환)
-│   │   ├── ActivityItem.js           # 대외활동 모델 (시작일 ≤ 종료일 검증, 대외활동 모달 변환)
-│   │   ├── ExperienceItem.js         # 이력·학력·수상 모델 (toModalView 구현으로 이력 상세 모달 확장)
-│   │   └── SkillItem.js              # SkillItem(0~10 정수 불변식, 백분율/라벨) & SkillCategoryGroup
-│   ├── state/                        # 상태 관리 계층 (규칙 보호 및 독립성 유지)
-│   │   ├── FilterableCatalog.js      # 섹션별 독립 필터·검색·정렬·초기화·방어적 복사 관리
-│   │   └── AppPreferences.js         # 언어(ko/en)·테마(light/dark) 검증 및 localStorage 동기화
-│   ├── views/                        # 뷰·컨트롤러 계층
-│   │   ├── DetailModalController.js  # 타입 분기 없이 toModalView()만 호출하는 다형성 모달 컨트롤러
-│   │   └── PortfolioRenderer.js      # 순수 DOM 렌더링, HTML 이스케이프, 0건 Empty State 렌더링
-│   └── PortfolioApp.js               # 애플리케이션 조율기 (모델 생성, 이벤트 연결, 언어 전환 상태 복원)
+│   ├── data.js                       # 한/영 콘텐츠 원시 데이터
+│   ├── models/                       # PortfolioItem, ProjectItem, ActivityItem, ExperienceItem, SkillItem
+│   ├── state/                        # FilterableCatalog, AppPreferences
+│   ├── views/                        # DetailModalController, PortfolioRenderer
+│   └── PortfolioApp.js               # 전체 객체 연결 및 이벤트 처리
 └── tests/
-    ├── oop-tests.js                  # 정상·경계/예외·상태 유지·확장(OCP) 15개 자동 검증 케이스
-    └── test-runner.html              # 브라우저 실행용 검증 리포트 페이지
+    ├── oop-tests.js                  # 15개 자동 검증 테스트 코드
+    └── test-runner.html              # 브라우저에서 실행 결과를 표로 보여주는 페이지
 ```
 
 ---
 
-## 3. 개선 대상 선정 및 이유
+## 2. 어떤 기능을 왜 개선했는가?
 
-1차 포트폴리오(`js/main.js`)는 기본 화면 동작은 갖추고 있었으나, **확장과 유지보수 관점에서 네 가지 구조적 한계**가 있었습니다.
-1. **상태와 규칙의 보호 부재**: 전역 `state` 객체를 함수들이 직접 수정하고, `PORTFOLIO_DATA`에 잘못된 값(빈 제목, 역전된 날짜, `javascript:` URL, 범위 이탈 숙련도)이 들어가도 걸러내지 못했습니다.
-2. **타입별 중복 로직**: 프로젝트 모달(`openProjectModal`)과 대외활동 모달(`openActivityModal`)이 거의 같은 DOM 조작 코드를 중복 작성했고, 이력(`Experience`) 카드에 상세 모달을 붙이려면 또 다른 모달 함수를 추가해야 했습니다.
-3. **섹션 간 탐색 기능 확장 어려움**: 프로젝트·이력·대외활동 세 섹션에 키워드 검색, 정렬, 필터 초기화를 일관되게 추가하려면 절차형 코드가 세 배로 복제되는 문제가 있었습니다.
-4. **동작 검증 불가**: DOM에 강하게 결합되어 있어 핵심 필터·정렬·불변식 규칙만 독립적으로 자동 검증하기 어려웠습니다.
+1차 과제로 만든 포트폴리오는 겉보기 동작은 갖추고 있었지만, 이후 프로젝트 내용을 수정하고 검색·정렬이나 이력 상세 보기 기능을 추가하려고 `js/main.js`를 열어 보았을 때 네 가지 불편함이 분명하게 드러났습니다.
 
-이에 따라 **콘텐츠 도메인 모델링, 섹션별 독립 탐색 상태 관리, 다형성 상세 모달, 환경 설정 관리**를 객체지향 구조로 재설계하고, 세 섹션 공통의 검색·정렬·초기화 및 이력 상세 모달 기능을 추가했습니다.
+1. **한 파일에 상태와 화면 코드가 모두 섞여 있었습니다.**
+   `state` 객체 하나에 프로젝트 필터, 이력 필터, 대외활동 필터, 언어, 테마가 다 들어 있고 여러 함수가 직접 바꾸는 구조였습니다. 기능을 하나 고치면 다른 섹션까지 건드리지 않았는지 매번 확인해야 했습니다.
+2. **비슷한 모달 코드가 반복되고 확장이 불편했습니다.**
+   프로젝트 모달(`openProjectModal`)과 대외활동 모달(`openActivityModal`)이 거의 같은 DOM 조작 코드를 중복 작성하고 있었습니다. 이력 카드에도 상세 모달을 붙이고 싶었지만, 기존 방식으로는 `openExperienceModal` 함수를 또 복사해서 만들어야 했습니다.
+3. **데이터에 잘못된 값이 들어가도 막아 주는 곳이 없었습니다.**
+   `js/data.js`에 제목을 비워 두거나, 활동 종료일을 시작일보다 앞선 날짜로 적거나, 스킬 숙련도를 `11`이나 `-1`처럼 범위를 벗어나게 적어도 오류 없이 그대로 화면이 보여졌습니다.
+4. **세 섹션에 검색·정렬·초기화를 붙이려면 코드가 세 배로 늘어났습니다.**
+   Projects, Resume, Activities 모두 목록을 필터링하는 점은 똑같은데, 절차형 함수로 각 섹션을 따로 짜 두어서 검색창·정렬·초기화 버튼과 검색 결과 0건 안내를 일관되게 추가하기 어려웠습니다.
+
+그래서 화면 디자인과 기존 기능은 그대로 유지하면서도, 아래의 중요한 포인트를 가지고 객체지향 구조로 리펙토링 했습니다. 
+**① 콘텐츠 항목의 데이터와 규칙 관리**
+**② 섹션별 독립 탐색(필터·검색·정렬·초기화)**
+**③ 카드 종류가 늘어나도 수정이 적은 상세 모달** 
 
 ---
 
-## 4. 객체 책임 설계 및 협력 구조
+## 3. 주요 객체는 각각 무엇을 담당하고 어떻게 협력하는가?
 
-### 주요 객체와 책임
+역할이 겹치지 않도록 **데이터/규칙(Model) · 상태 관리(State) · 화면 출력(View) · 전체 연결(App)** 네 층으로 나누었습니다.
 
-| 계층 | 클래스 | 관리하는 상태 (Private `#`) | 수행하는 동작 및 유지 규칙 |
-| --- | --- | --- | --- |
-| **도메인 모델** | `PortfolioItem` | `#id`, `#title`, `#category`, `#period`, `#summary` | 필수 필드 검증, `parseAndValidatePeriod()`(`시작일 ≤ 종료일`), `matchesKeyword()`, `getSortKey()`, `toModalView()` 기본 규약 |
-| **도메인 모델** | `ProjectItem` *(extends)* | `#role`, `#tags`, `#highlights`, `#feedback`, URL 4종 | 필수 역할 검증, 허용 URL 스킴(`https://`, `http://`, `./`) 강제, 프로젝트용 `toModalView()` 오버라이드 |
-| **도메인 모델** | `ActivityItem` *(extends)* | `#org`, `#tasks`, `#review`, `#dateRange` | 활동 기간 `시작일 ≤ 종료일` 검증, 대외활동용 `toModalView()` 오버라이드 |
-| **도메인 모델** | `ExperienceItem` *(extends)* | `#org`, `#points`, `#dateRange` | 학력·수상·활동 기간 검증, `toModalView()` 구현으로 모달 컨트롤러 수정 없이 상세 조회 확장 |
-| **도메인 모델** | `SkillItem` / `SkillCategoryGroup` | `#name`, `#level`, `#note` / `#category`, `#items` | 숙련도 `0~10` 정수 불변식 강제, `getPercent()`, `getScoreLabel()` 계산 |
-| **상태 관리** | `FilterableCatalog` | `#items`, `#idIndex`, `#category`, `#query`, `#sortBy` | `PortfolioItem` 타입·중복 ID 차단, 방어적 복사, 잘못된 카테고리/정렬 거부 후 직전 상태 유지, `reset()` 원본 복원 |
-| **상태 관리** | `AppPreferences` | `#lang`, `#theme`, `#storage` | 허용 값(`ko`/`en`, `light`/`dark`) 외 요청 거부 및 직전 상태 유지, 스토리지 동기화 |
-| **뷰·컨트롤러** | `DetailModalController` | `#modalEl`, `#activeContext` | 타입 분기 없이 `item.toModalView(labels)`만 호출하여 모달 표시·닫기(Escape/배경 클릭) |
-| **뷰·컨트롤러** | `PortfolioRenderer` | *(무상태 뷰)* | HTML 이스케이프(`escapeHtml`), 카드·필터 탭·컨트롤·0건 Empty State 렌더링 전담 |
-| **조율기** | `PortfolioApp` | `#catalogs`(3개), `#skillGroups`, `#preferences`, `#renderer`, `#modal` | 원시 데이터 → 도메인 객체 생성, 섹션별 이벤트 연결, 언어 전환 시 탐색 상태 스냅샷 복원 |
+| 객체(클래스) | 관리하는 정보 (비공개 `#`) | 담당하는 역할과 지키는 규칙 |
+| --- | --- | --- |
+| `PortfolioItem` | `#id`, `#title`, `#category`, `#period`, `#summary` | 모든 카드 항목의 부모 클래스. 필수 값 공백 금지, `시작일 ≤ 종료일` 검사, 키워드 일치 확인(`matchesKeyword`), 정렬 기준(`getSortKey`), 모달용 데이터 규약(`toModalView`) 제공 |
+| `ProjectItem` | `#role`, `#tags`, `#highlights`, URL 4종 | `PortfolioItem` 상속. 역할 필수 검사, URL은 `https://`·`http://`·`./`만 허용(`javascript:` 차단), 프로젝트용 모달 정보 반환 |
+| `ActivityItem` | `#org`, `#tasks`, `#review`, `#dateRange` | `PortfolioItem` 상속. 활동 기관 필수 및 활동 기간 역전 차단, 대외활동용 모달 정보 반환 |
+| `ExperienceItem` | `#org`, `#points`, `#dateRange` | `PortfolioItem` 상속. 소속/기간 검사 후 `toModalView()`를 구현해 기존에 없던 이력 카드 상세 모달 지원 |
+| `SkillItem` / `SkillCategoryGroup` | `#name`, `#level`, `#note` / `#category`, `#items` | 숙련도가 `0~10` 사이의 정수인지 검사하고, 그래프용 백분율(`getPercent`)과 점수 문자열(`"7 / 10"`)을 직접 계산 |
+| `FilterableCatalog` | `#items`, `#idIndex`, `#category`, `#query`, `#sortBy` | 한 섹션의 목록과 탐색 조건 관리. 중복 ID와 잘못된 타입 등록 차단, 잘못된 카테고리/정렬 요청 거부 후 직전 상태 유지, `reset()`으로 원본 전체 복원 |
+| `AppPreferences` | `#lang`, `#theme`, `#storage` | 언어(`ko`/`en`)와 테마(`light`/`dark`) 관리. 허용되지 않은 값은 거부하고 이전 설정 유지, `localStorage` 저장 |
+| `DetailModalController` | `#modalEl`, `#activeContext` | 카드 종류를 `if`문으로 구분하지 않고 `item.toModalView(labels)`만 호출해 모달 열기/닫기(ESC, 배경 클릭 포함) |
+| `PortfolioRenderer` | *(상태를 갖지 않음)* | HTML 이스케이프 처리(`escapeHtml`)와 카드·필터 탭·컨트롤·검색 결과 0건 안내 카드 렌더링만 담당 |
+| `PortfolioApp` | `#catalogs`(3개), `#preferences`, `#renderer`, `#modal` | 시작 시 `js/data.js`로 도메인 객체를 만들고, 사용자 이벤트를 각 객체에 전달해 화면을 갱신 |
 
-### 클래스 구조 및 기능 실행 협력 흐름
+### 기능 실행 시 객체 협력 흐름
 
-```mermaid
-classDiagram
-    class PortfolioItem {
-        -id
-        -title
-        -category
-        -period
-        +matchesKeyword(query)
-        +getSortKey()
-        +toModalView(labels)
-    }
-    class ProjectItem {
-        -role
-        -tags
-        -demoUrl
-        +toModalView(labels)
-    }
-    class ActivityItem {
-        -org
-        -tasks
-        -review
-        +toModalView(labels)
-    }
-    class ExperienceItem {
-        -org
-        -points
-        +toModalView(labels)
-    }
-    class SkillCategoryGroup {
-        -category
-        -items
-    }
-    class SkillItem {
-        -name
-        -level
-        +getPercent()
-        +getScoreLabel()
-    }
-    class FilterableCatalog {
-        -items
-        -category
-        -query
-        -sortBy
-        +add(item)
-        +setCategory(cat)
-        +setQuery(q)
-        +setSort(sort)
-        +reset()
-        +getFilteredItems()
-    }
-    class AppPreferences {
-        -lang
-        -theme
-        +toggleLanguage()
-        +toggleTheme()
-    }
-    class DetailModalController {
-        +open(item, labels)
-        +close()
-    }
-    class PortfolioRenderer {
-        +renderProjects()
-        +renderExperience()
-        +renderActivities()
-        +renderSkills()
-    }
-    class PortfolioApp {
-        -catalogs
-        -skillGroups
-        -preferences
-        -renderer
-        -modal
-        +renderAll()
-    }
+예를 들어 사용자가 **Projects 섹션에서 `"sfml"`을 검색하고, 나온 카드를 클릭해 상세 모달을 여는 과정**은 다음과 같이 협력합니다.
 
-    PortfolioItem <|-- ProjectItem
-    PortfolioItem <|-- ActivityItem
-    PortfolioItem <|-- ExperienceItem
-    SkillCategoryGroup o-- SkillItem
-    FilterableCatalog o-- PortfolioItem : manages
-    PortfolioApp *-- FilterableCatalog : 3 independent instances
-    PortfolioApp *-- SkillCategoryGroup
-    PortfolioApp *-- AppPreferences
-    PortfolioApp *-- DetailModalController
-    PortfolioApp *-- PortfolioRenderer
-    DetailModalController ..> PortfolioItem : calls toModalView
-```
+1. 사용자가 검색창에 `"sfml"`을 입력하면 `PortfolioApp`이 Projects 전용 `FilterableCatalog`에 `setQuery("sfml")`을 요청합니다.
+2. `FilterableCatalog`는 보관 중인 원본 목록을 건드리지 않고, 각 `ProjectItem`에게 `matchesKeyword("sfml")`을 물어 조건에 맞는 새 배열을 반환합니다.
+3. `PortfolioApp`은 이 결과를 `PortfolioRenderer`에 넘겨 카드 목록과 개수(0건이면 초기화 안내 카드)를 다시 그립니다.
+4. 사용자가 카드를 클릭하면 `PortfolioApp`이 `catalog.findById(id)`로 해당 `ProjectItem` 객체를 찾아 `DetailModalController.open(item, labels)`에 전달합니다.
+5. `DetailModalController`는 넘겨받은 객체의 `item.toModalView(labels)`를 호출해 제목·태그·섹션·링크 버튼을 채우고 모달을 엽니다.
 
-**주요 협력 흐름 예시 (사용자 검색·정렬 및 카드 상세 조회)**:
 ```mermaid
 flowchart LR
-    U["사용자 입력 (검색/정렬/카드 클릭)"] --> App["PortfolioApp"]
-    App -->|"setQuery / setSort"| Cat["FilterableCatalog (해당 섹션 전용)"]
-    Cat -->|"matchesKeyword / getSortKey"| Item["PortfolioItem 서브클래스"]
-    App -->|"getFilteredItems()"| Cat
-    App -->|"renderProjects / renderExperience"| Ren["PortfolioRenderer"]
-    App -->|"findById -> open(item)"| Mod["DetailModalController"]
-    Mod -->|"toModalView(labels)"| Item
+    U["사용자 조작 (필터/검색/정렬/카드 클릭)"] --> App["PortfolioApp"]
+    App -->|"1. 조건 변경 / 목록 조회"| Cat["FilterableCatalog (섹션별 3개)"]
+    Cat -->|"2. matchesKeyword / getSortKey"| Item["PortfolioItem 하위 객체"]
+    App -->|"3. 결과 목록 전달"| Ren["PortfolioRenderer"]
+    App -->|"4. findById -> open(item)"| Mod["DetailModalController"]
+    Mod -->|"5. toModalView(labels)"| Item
 ```
 
 ---
 
-## 5. 적용한 객체지향 개념과 핵심 설계 결정
+## 4. 어떤 객체지향 개념을 어디에 적용했는가?
 
-### 적용한 개념과 선택 이유
-- **캡슐화 및 비공개 필드(`#`)**: 모든 모델과 상태 객체의 내부 필드를 `#`으로 숨기고 메서드로만 변경을 허용해, 외부에서 잘못된 값(빈 제목, 중복 ID, 허용되지 않은 언어 코드 등)을 직접 대입할 수 없도록 막았습니다.
-- **상속과 다형성**: 공통 메타데이터·검색·정렬 규칙은 `PortfolioItem`에 모으고, 타입별로 달라지는 검색 대상(`getSearchableText`)과 모달 뷰 변환(`toModalView`)은 서브클래스가 오버라이드하도록 설계했습니다.
-- **컴포지션과 방어적 복사**: `PortfolioApp`이 기능별 객체(`FilterableCatalog`, `AppPreferences`, `DetailModalController`, `PortfolioRenderer`)를 조합하여 협력하고, `getAllItems()`와 `getFilteredItems()`는 항상 새 배열을 반환해 원본 목록이 훼손되지 않도록 보호합니다.
+단순히 클래스를 많이 나누기보다, 앞서 겪은 문제를 해결하는 데 꼭 필요한 개념만 골라 적용했습니다.
 
-### 중요한 설계 결정 2가지와 대안 비교
-
-1. **결정 1: `if/else` 타입 분기 대신 다형성 `toModalView()` 채택**
-   - **대안**: `DetailModalController.open(item)` 내부에서 `if (item.type === "project") ... else if (item.type === "activity") ...`로 분기하는 방식.
-   - **이점**: 새로운 카드 타입(`ExperienceItem` 또는 추후 `AwardItem`)을 추가할 때 모달 컨트롤러 코드를 전혀 건드리지 않아도 됩니다(개방-폐쇄 원칙, OCP). 실제로 기존에는 모달이 없던 이력 카드도 `ExperienceItem.toModalView()` 구현만으로 즉시 상세 모달이 연동되었습니다.
-   - **비용·한계**: 각 도메인 모델이 화면 표시용 구조(`meta`, `sections`, `actions`)를 어느 정도 알아야 합니다. 항목 종류가 매우 많아지면 별도의 `ModalViewMapper` 계층으로 한 번 더 분리할 여지가 있습니다.
-
-2. **결정 2: 단일 전역 `state` 대신 섹션별 독립 `FilterableCatalog` 인스턴스 3개 운용**
-   - **대안**: 기존처럼 하나의 전역 `state = { projectFilter, expFilter, actFilter, projectQuery, ... }` 객체와 섹션별 함수를 유지하는 방식.
-   - **이점**: Projects·Resume·Activities 세 섹션이 동일한 필터·검색·정렬·초기화 규칙을 코드 중복 없이 공유하면서도, 한 섹션의 검색/필터 상태가 다른 섹션에 절대 간섭하지 않습니다. 또한 DOM 없이도 `new FilterableCatalog(...)`만으로 단위 테스트가 가능합니다.
-   - **비용·한계**: 언어 전환(KO ↔ EN) 시 각 카탈로그를 새 언어 데이터로 재구성하면서 기존 필터 조건을 보존하기 위해 `getFilterState()` / `restoreFilterState()` 스냅샷 절차가 추가로 필요했습니다.
+- **캡슐화와 비공개 필드(`#`)**: `PortfolioItem`, `SkillItem`, `FilterableCatalog`, `AppPreferences`의 핵심 필드를 모두 `#`으로 감추고 메서드를 통해서만 값을 읽거나 바꾸게 했습니다. 덕분에 외부에서 `catalog.category = "이상한값"`처럼 상태를 직접 망가뜨릴 수 없고, 항상 검증 로직을 거쳐 규칙이 지켜집니다.
+- **상속 (`extends`)**: 프로젝트, 이력, 대외활동은 세부 항목은 달라도 `id`, 제목, 카테고리, 기간, 검색 매칭, 날짜 파싱이라는 공통점이 분명합니다. 공통 부분은 `PortfolioItem`에 두고 `ProjectItem`, `ActivityItem`, `ExperienceItem`이 상속받아 각자 다른 검색 대상(`getSearchableText`)과 규칙만 덧붙였습니다.
+- **다형성 (`toModalView` 오버라이드)**: `DetailModalController`는 넘겨받은 객체가 프로젝트인지 이력인지 대외활동인지 검사하지 않고 공통 메서드인 `toModalView(labels)`만 호출합니다. 실제 모달 구성은 각 하위 클래스가 자기 형식에 맞게 반환합니다.
+- **객체 조합(Composition)과 복사본 반환**: `PortfolioApp`이 목록 관리(`FilterableCatalog`), 환경 설정(`AppPreferences`), 모달(`DetailModalController`), 렌더링(`PortfolioRenderer`) 객체를 부품처럼 조합해 사용합니다. 또한 `FilterableCatalog`는 `getAllItems()`와 `getFilteredItems()`에서 항상 새 배열(`[...this.#items]`)을 돌려주어, 필터링이나 정렬을 해도 원본 목록 순서와 개수가 바뀌지 않습니다.
 
 ---
 
-## 6. 동작 확인 및 검증 근거
+## 5. 다른 방법과 비교한 이점·비용·한계 (핵심 설계 결정 2가지)
 
-브라우저에서 직접 실행 가능한 자동 검증 페이지([`tests/test-runner.html`](./tests/test-runner.html), [`tests/oop-tests.js`](./tests/oop-tests.js))를 구성하여 **15개 시나리오 전수 통과(15 / 15 PASS)** 및 `index.html` 실제 렌더링(프로젝트 5건, 이력 6건, 대외활동 9건, 스킬 11건)을 Microsoft Edge 브라우저 엔진에서 확인했습니다.
+### 결정 1. 모달에서 `if/else` 타입 분기 대신 다형성 `toModalView()`를 선택한 이유
+- **비교한 대안**: `DetailModalController.open(item)` 안에서 `if (item.type === "project") ... else if (item.type === "activity") ...`처럼 타입별로 직접 HTML을 조립하는 방식.
+- **이점**: 새 종류의 카드를 추가할 때 모달 컨트롤러 코드를 전혀 건드리지 않아도 됩니다. 실제로 1차에는 상세 보기가 없던 이력(Resume) 카드도 `ExperienceItem`에 `toModalView()`만 작성하니 기존 모달과 바로 연결되었습니다.
+- **비용과 한계**: 모델 클래스(`ProjectItem`, `ActivityItem`, `ExperienceItem`)가 모달에 표시할 형태(`meta`, `sections`, `actions`)와 다국어 라벨(`labels`)을 어느 정도 알고 있어야 합니다. 지금 규모(3종류)에서는 단순하고 이해하기 쉽지만, 나중에 모달 레이아웃이 크게 달라지거나 항목 종류가 훨씬 많아지면 모델과 모달 사이에 변환 전용 클래스를 한 번 더 두는 편이 낫습니다.
 
-| 분류 | 검증 항목 | 입력 / 요청 조건 | 예상 결과 | 실제 실행 결과 | 판정 |
+### 결정 2. 전역 `state` 객체 대신 섹션별 `FilterableCatalog` 인스턴스 3개를 둔 이유
+- **비교한 대안**: 1차 코드처럼 하나의 전역 `state = { projectFilter, expFilter, actFilter, ... }` 객체와 섹션별 필터 함수를 계속 늘려 나가는 방식.
+- **이점**: Projects, Resume, Activities 세 섹션이 같은 클래스(`FilterableCatalog`)를 재사용하므로 검색·정렬·초기화 로직을 한 번만 작성하고 버그도 한 곳에서 고칠 수 있습니다. 무엇보다 섹션마다 인스턴스가 분리되어 있어, 프로젝트를 검색해도 대외활동이나 이력 목록에 전혀 영향을 주지 않습니다. DOM 없이 `FilterableCatalog`만 따로 생성해 테스트하기도 쉬워졌습니다.
+- **비용과 한계**: 한/영 언어 전환 시 `js/data.js`의 다른 언어 데이터로 카탈로그를 다시 만들어야 하므로, 사용자가 보고 있던 필터·검색 조건이 날아가지 않도록 `getFilterState()`와 `restoreFilterState()`로 조건을 옮겨 담는 코드가 추가로 필요했습니다.
+
+---
+
+## 6. 실제로 어떤 동작을 확인했는가?
+
+브라우저에서 바로 실행할 수 있는 테스트 코드([`tests/oop-tests.js`](./tests/oop-tests.js))와 결과 확인 페이지([`tests/test-runner.html`](./tests/test-runner.html))를 작성해 **15개 사례 전수 통과(15 / 15 PASS)**를 확인했고, 실제 `index.html`에서도 프로젝트 5건·이력 6건·대외활동 9건·스킬 11건이 오류 없이 표시되는 것을 Edge 브라우저로 확인했습니다.
+
+| 구분 | 확인 사례 | 입력 / 요청 조건 | 예상 결과 | 실제 확인 결과 | 판정 |
 | --- | --- | --- | --- | --- | --- |
-| 정상 동작 | 카테고리 필터링 | 3개 프로젝트 등록 후 `setCategory("Game")` | Game 항목 1건(`tetris`) 반환 | 1건 반환 (`tetris`) | PASS |
-| 정상 동작 | 키워드 검색 | `setQuery("sfml")` (대소문자 무관) | `SFML` 포함 항목 1건 매칭 | 1건 매칭 (`Tetris Game (C++ & SFML)`) | PASS |
-| 정상 동작 | 최신순 / 이름순 정렬 | `setSort("latest")` 후 `setSort("title")` | 최신순 2026 우선, 이름순 가나다순 | 최신순 1위 `2026` / 이름순 1위 `아이온2 편의 메이커` | PASS |
-| 정상 동작 | 언어·테마 전환 및 저장 | `toggleLanguage()`, `toggleTheme()` | `en`/`dark` 전환 및 저장소 동기화 | `lang=en, theme=dark` (저장소 일치) | PASS |
-| 정상 동작 | 스킬 숙련도 계산 | `new SkillItem({ name: "C++", level: 7 })` | `getPercent() === 70`, `"7 / 10"` | `70%` / `"7 / 10"` | PASS |
-| 경계·예외 | 빈 제목 생성 거부 | `ProjectItem({ title: "   ", ... })` | 예외 발생으로 생성 차단 | 차단됨 (`항목 제목은(는) 비어 있을 수 없습니다.`) | PASS |
-| 경계·예외 | 중복 ID·비도메인 객체 차단 | 동일 ID 재등록 및 `{}` 등록 시도 | 예외 발생, 목록 크기(3) 유지 | 중복·타입 모두 차단, 크기 3 유지 | PASS |
-| 경계·예외 | 스킬 범위 이탈 거부 | `level = -1, 11, 5.5` | `0~10` 정수 불변식 위반 예외 | 3건 모두 예외로 차단 | PASS |
-| 경계·예외 | 기간 역전 거부 | `ActivityItem({ period: "2025.12.01 ~ 2025.08.01" })` | `시작일 ≤ 종료일` 위반 예외 | 차단됨 (`종료일이 시작일보다 빠를 수 없습니다`) | PASS |
-| 경계·예외 | 비허용 URL 스킴 거부 | `ProjectItem({ demoUrl: "javascript:alert(1)" })` | 허용 스킴 외 URL 차단 | 차단됨 (`라이브 데모 URL 형식이 올바르지 않습니다`) | PASS |
-| 경계·예외 | 검색 결과 0건 처리 | `setQuery("존재하지않는키워드XYZ")` | 빈 배열 `[]` 반환, 원본 보존 | 결과 0건, 원본 3건 보존 (UI에 초기화 안내 카드 표시) | PASS |
-| 상태 유지 | 잘못된 요청 후 직전 상태 유지 | `"Unknown"` 카테고리·`"jp"` 언어 요청 + 복사본 `pop()` | 예외 후 `category="Web"`, `lang="en"`, 원본 3건 유지 | `category=Web, lang=en`, 원본 `size=3` 유지 | PASS |
-| 상태 유지 | `reset()` 복원 및 섹션 독립성 | `projectCatalog` 조작 후 `activityCatalog` 확인 및 `reset()` | `activityCatalog` 영향 없음, `reset()` 후 3건 복원 | 독립성 확인 + `reset()` 후 3건 전체 복원 | PASS |
-| 확장·변경 | 새 프로젝트·카테고리 추가 | 신규 카테고리 `"QA"` 항목 `catalog.add()` | 카테고리 목록·필터 카운트 자동 확장 | `[All, Game, Web, QA]` 자동 확장, 총 4건 | PASS |
-| 확장·변경 | 다형성 모달(OCP) & 실데이터 검증 | 4종 서브클래스(`AwardItem` 포함) `toModalView()` + 실제 KO/EN 데이터 전수 객체화 | 컨트롤러 수정 없이 호환, 오류 0건 | 4종 규약 통과 + 실제 KO/EN 도메인 객체 62개 검증 완료 | PASS |
+| 정상 동작 | 카테고리 필터링 | 프로젝트 3건 등록 후 `setCategory("Game")` | Game 항목 1건(`tetris`) 반환 | 1건 반환 (`tetris`) | PASS |
+| 정상 동작 | 키워드 검색 | `setQuery("sfml")` (소문자 입력) | 제목·태그에서 `SFML` 포함 1건 매칭 | 1건 매칭 (`Tetris Game (C++ & SFML)`) | PASS |
+| 정상 동작 | 최신순 / 이름순 정렬 | `setSort("latest")` 후 `setSort("title")` | 최신순은 2026 우선, 이름순은 가나다순 | 최신순 1위 `2026` / 이름순 1위 `아이온2 편의 메이커` | PASS |
+| 정상 동작 | 언어·테마 전환 및 저장 | `toggleLanguage()`, `toggleTheme()` | `en`/`dark` 전환 및 저장소 일치 | `lang=en, theme=dark` 저장 확인 | PASS |
+| 정상 동작 | 스킬 숙련도 계산 | `new SkillItem({ name: "C++", level: 7 })` | `getPercent() === 70`, `"7 / 10"` | `70%` / `"7 / 10"` 반환 | PASS |
+| 경계·예외 | 필수 값(제목) 누락 거부 | `ProjectItem({ title: "   ", ... })` | 예외 발생으로 생성 차단 | 차단됨 (`항목 제목은(는) 비어 있을 수 없습니다.`) | PASS |
+| 경계·예외 | 중복 ID 및 일반 객체 거부 | 기존 ID(`tetris`) 재등록 및 `{}` 등록 | 예외 발생, 목록 크기(3) 유지 | 중복·타입 모두 차단, 크기 3 유지 | PASS |
+| 경계·예외 | 스킬 점수 범위 이탈 거부 | `level = -1`, `11`, `5.5` 입력 | `0~10` 정수 규칙 위반 예외 | 3건 모두 예외로 차단 | PASS |
+| 경계·예외 | 활동 기간 역전 거부 | `period: "2025.12.01 ~ 2025.08.01"` | `시작일 ≤ 종료일` 위반 예외 | 차단됨 (`종료일이 시작일보다 빠를 수 없습니다`) | PASS |
+| 경계·예외 | 비허용 URL 스킴 거부 | `demoUrl: "javascript:alert(1)"` | 허용 URL 외 차단 | 차단됨 (`라이브 데모 URL 형식이 올바르지 않습니다`) | PASS |
+| 경계·예외 | 검색 결과 0건 처리 | `setQuery("존재하지않는키워드XYZ")` | 오류 없이 빈 배열 `[]`, 원본 보존 | 0건 반환, 원본 3건 유지 (화면에 초기화 카드 표시) | PASS |
+| 상태 유지 | 잘못된 요청 후 기존 상태 유지 | `"Unknown"` 카테고리·`"jp"` 언어 요청 + 반환 배열 `pop()` | 예외 후 직전 상태(`Web`, `en`)와 원본 3건 유지 | `category=Web`, `lang=en`, 원본 3건 유지 | PASS |
+| 상태 유지 | `reset()` 복원 및 섹션 독립성 | `projectCatalog` 조작 후 `activityCatalog` 확인 및 `reset()` | `activityCatalog`은 `All` 유지, `reset()` 후 3건 복원 | 섹션 독립성 및 3건 전체 복원 확인 | PASS |
+| 확장·변경 | 새 프로젝트·카테고리 추가 | `"QA"` 카테고리 프로젝트 1건 `add()` | 카테고리 목록·필터 카운트 자동 반영 | `[All, Game, Web, QA]` 자동 확장, 총 4건 | PASS |
+| 확장·변경 | 새 타입 모달 확장 & 실데이터 검증 | 임시 `AwardItem` 등 4종 `toModalView()` + 실제 KO/EN 데이터 전체 객체화 | 모달 수정 없이 호환, 실데이터 오류 0건 | 4종 규약 통과 + 실제 KO/EN 객체 62개 검증 완료 | PASS |
 
-### 기존 기능 유지 및 신규 기능 점검
-- **기존 기능 유지**: KO / EN 다국어 전환 및 `localStorage` 유지(모달이 열린 상태에서 언어 전환 시 모달 내용도 즉시 갱신), 라이트 / 다크 마블 테마 전환, 이메일·전화번호 원클릭 복사 및 토스트 알림, 모바일 내비게이션 드로어, 스크롤 활성 섹션 표시, 키보드(`Enter`/`Space`/`Escape`) 접근성
-- **신규 추가 기능**: Projects·Resume·Activities 섹션별 독립 키워드 검색·정렬(`기본순`/`최신순`/`이름순`)·초기화(`reset`)·0건 Empty State 안내 카드, 이력(`Resume`) 카드 상세 모달 확장, 브라우저 자동 검증 페이지(`tests/test-runner.html`)
-
----
-
-## 7. 콘텐츠 확장 및 GitHub Pages 배포 방법
-
-- **콘텐츠 추가·수정**: `js/data.js`의 `projects`, `experience`, `activities`, `skills` 배열에 항목을 추가하면 `PortfolioApp`이 자동으로 해당 도메인 객체(`ProjectItem`, `ExperienceItem`, `ActivityItem`, `SkillItem`)로 검증·생성하여 필터 카운트·검색·정렬·상세 모달에 즉시 반영합니다. 규칙에 어긋나는 항목이 있더라도 전체 앱을 중단시키지 않고 콘솔 경고 후 유효 항목만 안전하게 표시합니다.
-- **GitHub Pages 배포**: 저장소(`flo3r04/Git_Portfolio_OOP`) **Settings → Pages → Build and deployment**에서 `Source: Deploy from a branch`, `Branch: main / (root)` 선택 후 저장하면 1~2분 내 게시됩니다.
+### 리팩터링 전후 유지된 기존 동작 확인
+- 한/영(KR ↔ EN) 언어 전환 및 `localStorage` 저장 (모달이 열린 채로 언어를 바꿔도 모달 내용이 새 언어로 즉시 갱신됨)
+- 라이트 / 다크 마블 테마 전환 및 유지
+- 이메일·전화번호 원클릭 복사 및 토스트 알림, 모바일 메뉴 열기/닫기, 스크롤에 따른 상단 메뉴 활성화, 키보드(`Enter`/`Space`/`Escape`) 조작
 
 ---
 
-## 8. 참고 자료 및 출처
+## 7. 참고 자료 및 출처
 
-- **기존 1차 포트폴리오 원본**: 본 저장소 기준 커밋 [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) (직접 제작)
+- **1차 포트폴리오 원본 코드**: 본 저장소 기준 커밋 [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) (직접 작성)
 - **웹 폰트**: [SUIT Variable](https://github.com/sun-typeface/SUIT) (SIL OFL), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (SIL OFL)
-- **표준 명세 참고**: MDN Web Docs — JavaScript Classes, Private properties (`#`), `IntersectionObserver`
+- **JavaScript 문법 참고**: MDN Web Docs — Classes, Private properties (`#`), `IntersectionObserver`
