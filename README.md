@@ -63,7 +63,7 @@ Git_Portfolio_OOP/
 
 ## 3. 주요 객체는 각각 무엇을 담당하고 어떻게 협력하는가?
 
-역할이 겹치지 않도록 **데이터/규칙(Model) · 상태 관리(State) · 화면 출력(View) · 전체 연결(App)** 네 층으로 나누었습니다.
+역할이 겹치지 않도록 **데이터/규칙(Model) · 상태 관리(State) · 화면 출력(View) · 전체 연결(App)** 이렇게 4개의 구조로 변경했습니다.
 
 | 객체(클래스) | 관리하는 정보 (비공개 `#`) | 담당하는 역할과 지키는 규칙 |
 | --- | --- | --- |
@@ -80,13 +80,13 @@ Git_Portfolio_OOP/
 
 ### 기능 실행 시 객체 협력 흐름
 
-예를 들어 사용자가 **Projects 섹션에서 `"sfml"`을 검색하고, 나온 카드를 클릭해 상세 모달을 여는 과정**은 다음과 같이 협력합니다.
+예를 들어 사용자가 **Projects 섹션에서 `"sfml"`을 검색하고, 나온 카드를 클릭해 상세 모달을 여는 과정**은 아래와 같습니다.
 
-1. 사용자가 검색창에 `"sfml"`을 입력하면 `PortfolioApp`이 Projects 전용 `FilterableCatalog`에 `setQuery("sfml")`을 요청합니다.
-2. `FilterableCatalog`는 보관 중인 원본 목록을 건드리지 않고, 각 `ProjectItem`에게 `matchesKeyword("sfml")`을 물어 조건에 맞는 새 배열을 반환합니다.
-3. `PortfolioApp`은 이 결과를 `PortfolioRenderer`에 넘겨 카드 목록과 개수(0건이면 초기화 안내 카드)를 다시 그립니다.
-4. 사용자가 카드를 클릭하면 `PortfolioApp`이 `catalog.findById(id)`로 해당 `ProjectItem` 객체를 찾아 `DetailModalController.open(item, labels)`에 전달합니다.
-5. `DetailModalController`는 넘겨받은 객체의 `item.toModalView(labels)`를 호출해 제목·태그·섹션·링크 버튼을 채우고 모달을 엽니다.
+1. 사용자가 검색창에 `"sfml"`을 입력하면 `PortfolioApp`이 Projects 전용 `FilterableCatalog`에 `setQuery("sfml")`을 요청.
+2. `FilterableCatalog`는 보관 중인 원본 목록을 건드리지 않고, 각 `ProjectItem`에게 `matchesKeyword("sfml")`을 물어 조건에 맞는 새 배열을 반환.
+3. `PortfolioApp`은 이 결과를 `PortfolioRenderer`에 넘겨 카드 목록과 개수(0건이면 초기화 안내 카드)를 보여줌.
+4. 사용자가 카드를 클릭하면 `PortfolioApp`이 `catalog.findById(id)`로 해당 `ProjectItem` 객체를 찾아 `DetailModalController.open(item, labels)`에 전달.
+5. `DetailModalController`는 넘겨받은 객체의 `item.toModalView(labels)`를 호출해 제목·태그·섹션·링크 버튼을 채우고 모달 오픈.
 
 ```mermaid
 flowchart LR
@@ -158,4 +158,16 @@ flowchart LR
 
 - **1차 포트폴리오 원본 코드**: 본 저장소 기준 커밋 [`32c0593`](https://github.com/flo3r04/Git_Portfolio_OOP/commit/32c0593) (직접 작성)
 - **웹 폰트**: [SUIT Variable](https://github.com/sun-typeface/SUIT) (SIL OFL), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (SIL OFL)
-- **JavaScript 문법 참고**: MDN Web Docs — Classes, Private properties (`#`), `IntersectionObserver`
+- **JavaScript 문법 및 객체지향 기초**:
+  - [MDN Web Docs — Object-oriented programming](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming): JavaScript에서의 클래스, 캡슐화, 상속, 다형성 기본 개념
+  - [MDN Web Docs — Classes](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Classes), [Private properties (`#`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties), [IntersectionObserver](https://developer.mozilla.org/ko/docs/Web/API/Intersection_Observer_API)
+- **객체지향 코드 리팩터링 참고 문헌**:
+  - [Martin Fowler — *Refactoring: Improving the Design of Existing Code (2nd Edition)*](https://martinfowler.com/books/refactoring.html): JavaScript 예제를 기반으로 기존 동작을 유지하며 객체지향 구조로 개선하는 기법과 테스트의 중요성 정리
+  - [Refactoring.Guru — 조건문을 다형성으로 바꾸기 (Replace Conditional with Polymorphism)](https://refactoring.guru/ko/replace-conditional-with-polymorphism): 타입별 분기문 대신 하위 클래스의 `toModalView()` 메서드로 통합할 때 참고
+  - [Refactoring.Guru — 컬렉션 캡슐화하기 (Encapsulate Collection)](https://refactoring.guru/ko/encapsulate-collection): `FilterableCatalog`에서 내부 목록(`#items`)을 숨기고 복사본 반환·전용 등록 메서드(`add`)로 보호하는 구조 참고
+  - [Refactoring.Guru — 클래스 추출하기 (Extract Class)](https://refactoring.guru/ko/extract-class): 단일 `js/main.js`에 몰려 있던 역할을 모델·상태·모달·렌더러 클래스로 분리할 때 참고
+- **README 구조 및 작성 가이드**:
+  - [GitHub Docs — README 정보 (About READMEs)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes): README의 목적, 기본 구성 항목, 저장소 표시 방식
+  - [GitHub Docs — 기본 쓰기 및 서식 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax): 제목, 표, 코드 블록, 목록, 링크 등 GitHub Markdown 상세 기능
+  - [GitHub Docs — 다이어그램 만들기 (Mermaid)](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams): README 본문에 Mermaid 흐름도·구조도를 삽입하는 방법
+  - [Make a README](https://www.makeareadme.com/): 프로젝트 README 기본 구조와 섹션별 작성 템플릿 가이드
