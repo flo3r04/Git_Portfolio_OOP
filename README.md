@@ -55,9 +55,9 @@ Git_Portfolio_OOP/
    Projects, Resume, Activities 모두 목록을 필터링하는 점은 똑같은데, 절차형 함수로 각 섹션을 따로 짜 두어서 검색창·정렬·초기화 버튼과 검색 결과 0건 안내를 일관되게 추가하기 어려웠습니다.
 
 그래서 화면 디자인과 기존 기능은 그대로 유지하면서도, 아래의 중요한 포인트를 가지고 객체지향 구조로 리펙토링 했습니다. 
-**① 콘텐츠 항목의 데이터와 규칙 관리**
-**② 섹션별 독립 탐색(필터·검색·정렬·초기화)**
-**③ 카드 종류가 늘어나도 수정이 적은 상세 모달** 
+1. **① 콘텐츠 항목의 데이터와 규칙 관리**
+2. **② 섹션별 독립 탐색(필터·검색·정렬·초기화)**
+3. **③ 카드 종류가 늘어나도 수정이 적은 상세 모달** 
 
 ---
 
@@ -185,6 +185,11 @@ flowchart LR
 - **웹 접근성 및 보안 구현 참고**:
   - [W3C WAI-ARIA APG — Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/): `DetailModalController`의 `role="dialog"`, `aria-modal`, `Escape` 닫기 및 키보드 포커스 처리 참고
   - [OWASP — Cross-Site Scripting (XSS) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html): `PortfolioRenderer.escapeHtml()` HTML 이스케이프 및 `ProjectItem`의 `javascript:` URL 스킴 차단 구현 참고
+- **기능 구현 참고 오픈소스 프로젝트** *(외부 라이브러리를 직접 불러오지 않고 순수 JavaScript로 직접 구현할 때 구조·동작 참고용)*:
+  - [tastejs/todomvc (Vanilla ES6)](https://github.com/tastejs/todomvc): 프레임워크 없이 순수 JavaScript 클래스로 모델·뷰·컨트롤러 책임 분리 및 `localStorage` 상태 관리를 구성하는 대표 오픈소스 예제
+  - [javve/list.js](https://github.com/javve/list.js): 의존성 없는 JavaScript로 목록 검색·정렬·필터를 객체 단위로 처리하는 오픈소스 (`FilterableCatalog` 설계 참고)
+  - [ghosh/micromodal](https://github.com/ghosh/micromodal): 순수 JavaScript로 ARIA 속성·`Escape` 닫기·포커스 이동을 갖춘 접근성 모달을 구현한 오픈소스 (`DetailModalController` 구현 참고)
+  - [qunitjs/qunit](https://github.com/qunitjs/qunit): 별도 빌드 도구 없이 HTML 페이지에서 브라우저 단위 테스트를 실행하고 결과를 표시하는 오픈소스 (`tests/test-runner.html` 검증 페이지 구성 참고)
 - **README 구조 및 작성 가이드**:
   - [GitHub Docs — README 정보 (About READMEs)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes): README의 목적, 기본 구성 항목, 저장소 표시 방식
   - [GitHub Docs — 기본 쓰기 및 서식 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax): 제목, 표, 코드 블록, 목록, 링크 등 GitHub Markdown 상세 기능
